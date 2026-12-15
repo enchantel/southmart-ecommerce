@@ -1,8 +1,8 @@
 spring:
   datasource:
     url: jdbc:mysql://localhost:3306/southmart_db
-    username: { spring.datasource.username }
-    password: { spring.datasource.password }
+    username: { data-source.username }
+    password: { data-source.password }
     driver-class-name: com.mysql.cj.jdbc.Driver
   flyway:
     enabled: true
