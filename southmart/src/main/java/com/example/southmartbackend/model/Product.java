@@ -9,7 +9,7 @@ public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "productid")
-    private Integer productID;
+    private Integer id;
 
     @ManyToOne
     @JoinColumn(name = "typeid", nullable = false)
@@ -26,8 +26,8 @@ public class Product {
     private String description;
 
     // Getters and Setters
-    public Integer getProductID() { return productID; }
-    public void setProductID(Integer productID) { this.productID = productID; }
+    public Integer getProductID() { return id; }
+    public void setProductID(Integer productID) { this.id = productID; }
     public ProductType getProductType() { return productType; }
     public void setProductType(ProductType productType) { this.productType = productType; }
     public User getSellerID() { return seller; }

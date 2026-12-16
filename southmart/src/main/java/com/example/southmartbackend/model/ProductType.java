@@ -3,6 +3,7 @@ package com.example.southmartbackend.model;
 import jakarta.persistence.*;
 
 @Entity
+@Table(name = "product_type")
 public class ProductType {
     // Fields
     @Id
