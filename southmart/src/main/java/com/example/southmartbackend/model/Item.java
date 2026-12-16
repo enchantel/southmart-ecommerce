@@ -7,7 +7,6 @@ import java.math.BigDecimal;
 @Entity
 @Table(name = "item")
 public class Item {
-    //TODO: Implement Item class
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "itemid")

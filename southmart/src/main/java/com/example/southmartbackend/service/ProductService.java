@@ -4,6 +4,7 @@ import com.example.southmartbackend.dto.ProductRequest;
 import com.example.southmartbackend.dto.ProductResponse;
 import com.example.southmartbackend.model.Product;
 import com.example.southmartbackend.repository.ProductRepository;
+import org.springframework.data.domain.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,26 +22,25 @@ public class ProductService {
         this.productRepository = productRepository;
     }
 
-    // TODO: Implement methods for product management (create, update, delete, etc.)
+    //PRODUCTS
+
     @Transactional(readOnly = true)
-    public List<ProductResponse> getAllProducts() {
-        return productRepository.findAll()
-                .stream()
-                .map(ProductResponse::from)
-                .toList();
+    public Page<ProductResponse> getAllProducts(Pageable pageable) {
+        return productRepository.findAll(pageable)
+                .map(ProductResponse::from);
     }
 
     // get by id
     @Transactional(readOnly = true)
-    public ProductResponse getProductById(Integer id) {
-        return productRepository.findById(id)
+    public ProductResponse getProductById(Integer productId, Pageable pageable) {
+        return productRepository.findById(productId)
                 .map(ProductResponse::from)
-                .orElseThrow(() -> new RuntimeException("Product not found with id: " + id));
+                .orElseThrow(() -> new ProductNotFoundException(productId));
     }
 
     //create
     @Transactional
-    public ProductResponse createProduct(ProductRequest request) {
+    public ProductResponse createProduct(ProductRequest request, Pageable pageable) {
         Product product = new Product();
         product.setProductName(request.name());
         product.setDescription(request.description());
@@ -50,8 +50,8 @@ public class ProductService {
 
     //update
     @Transactional
-    public ProductResponse updateProduct(Integer id, Product updatedProduct) {
-        return productRepository.findById(id)
+    public ProductResponse updateProduct(Integer productId, Product updatedProduct, Pageable pageable) {
+        return productRepository.findById(productId)
                 .map(product -> {
                     product.setProductName(updatedProduct.getProductName());
                     product.setDescription(updatedProduct.getDescription());
@@ -59,13 +59,20 @@ public class ProductService {
                     Product savedProduct = productRepository.save(product);
                     return ProductResponse.from(savedProduct);
                 })
-                .orElseThrow(() -> new RuntimeException("Product not found with id: " + id));
+                .orElseThrow(() -> new ProductNotFoundException(productId));
     }
 
     //delete
     @Transactional
-    public void deleteProduct(Integer id) {
-        productRepository.deleteById(id);
+    public void deleteProduct(Integer productId) {
+        productRepository.deleteById(productId);
+    }
+
+    // PRODUCT TYPES
+    @Transactional(readOnly = true)
+    public Page<ProductResponse> getProductTypeById(Integer typeId, Pageable pageable) {
+        return productRepository.findByProductType_typeID(typeId, pageable)
+                .map(ProductResponse::from);
     }
 
     @ResponseStatus(HttpStatus.NOT_FOUND)

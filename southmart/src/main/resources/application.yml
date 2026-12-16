@@ -1,8 +1,8 @@
 spring:
   datasource:
-    url: ${DB_URL}
-    username: ${DB_USERNAME}
-    password: ${DB_PASSWORD}
+    url: jdbc:postgresql://localhost:5432/southmart_db
+    username: enchantel
+    password: password
   flyway:
     enabled: true
     locations: classpath:db/migration
