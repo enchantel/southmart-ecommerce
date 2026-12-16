@@ -14,6 +14,14 @@ public class ProductType {
     @Column(name = "product_type_name", nullable = false)
     private String productTypeName;
 
+    public ProductType() {
+    }
+
+    public ProductType(int i, String sampleType) {
+        this.typeID = i;
+        this.productTypeName = sampleType;
+    }
+
     // Getters and Setters
     public Integer getTypeID() { return typeID; }
     public void setTypeID(Integer typeID) { this.typeID = typeID; }

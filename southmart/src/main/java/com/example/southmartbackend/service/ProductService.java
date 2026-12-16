@@ -32,7 +32,7 @@ public class ProductService {
 
     // get by id
     @Transactional(readOnly = true)
-    public ProductResponse getProductById(Integer productId, Pageable pageable) {
+    public ProductResponse getProductById(Integer productId) {
         return productRepository.findById(productId)
                 .map(ProductResponse::from)
                 .orElseThrow(() -> new ProductNotFoundException(productId));
@@ -40,7 +40,7 @@ public class ProductService {
 
     //create
     @Transactional
-    public ProductResponse createProduct(ProductRequest request, Pageable pageable) {
+    public ProductResponse createProduct(ProductRequest request) {
         Product product = new Product();
         product.setProductName(request.name());
         product.setDescription(request.description());
