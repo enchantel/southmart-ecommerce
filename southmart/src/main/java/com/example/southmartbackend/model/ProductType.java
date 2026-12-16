@@ -14,19 +14,8 @@ public class ProductType {
     private String productTypeName;
 
     // Getters and Setters
-    public Integer getTypeID() {
-        return typeID;
-    }
-
-    public void setTypeID(Integer typeID) {
-        this.typeID = typeID;
-    }
-
-    public String getProductTypeName() {
-        return productTypeName;
-    }
-
-    public void setProductTypeName(String productTypeName) {
-        this.productTypeName = productTypeName;
-    }
+    public Integer getTypeID() { return typeID; }
+    public void setTypeID(Integer typeID) { this.typeID = typeID; }
+    public String getProductTypeName() { return productTypeName; }
+    public void setProductTypeName(String productTypeName) { this.productTypeName = productTypeName; }
 }

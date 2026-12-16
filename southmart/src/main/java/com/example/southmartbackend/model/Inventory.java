@@ -24,35 +24,12 @@ public class Inventory {
     private LocalDate updatedDate;
 
     // Getters and Setters
-    public Integer getInventoryID() {
-        return inventoryID;
-    }
-
-    public void setInventoryID(Integer inventoryID) {
-        this.inventoryID = inventoryID;
-    }
-
-    public Item getItem() {
-        return item;
-    }
-
-    public void setItem(Item item) {
-        this.item = item;
-    }
-
-    public Integer getQuantity() {
-        return quantity;
-    }
-
-    public void setQuantity(Integer quantity) {
-        this.quantity = quantity;
-    }
-
-    public LocalDate getUpdatedDate() {
-        return updatedDate;
-    }
-
-    public void setUpdatedDate(LocalDate updatedDate) {
-        this.updatedDate = updatedDate;
-    }
+    public Integer getInventoryID() { return inventoryID; }
+    public void setInventoryID(Integer inventoryID) { this.inventoryID = inventoryID; }
+    public Item getItem() { return item; }
+    public void setItem(Item item) { this.item = item; }
+    public Integer getQuantity() { return quantity; }
+    public void setQuantity(Integer quantity) { this.quantity = quantity; }
+    public LocalDate getUpdatedDate() { return updatedDate; }
+    public void setUpdatedDate(LocalDate updatedDate) { this.updatedDate = updatedDate; }
 }
