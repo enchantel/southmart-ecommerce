@@ -1,6 +1,8 @@
 package com.example.southmartbackend.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import org.jspecify.annotations.Nullable;
 
 @Entity
 @Table(name = "users")
@@ -25,8 +27,14 @@ public class User {
     @Column(name = "passwordhash", nullable = false)
     private String password;
 
+    public User(@NotBlank String username, String email, @Nullable String encode) {
+        this.username = username;
+        this.email = email;
+        this.password = encode;
+    }
+
     // Getters and setters
-    public Integer getId() { return id;}
+    public Integer getUserID() { return id;}
     public void setId(Integer id) { this.id = id; }
     public String getUsername() { return username; }
     public void setUsername(String username) { this.username = username; }
